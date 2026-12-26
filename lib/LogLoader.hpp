@@ -13,7 +13,7 @@ public:
     enum class Status {
         Opened, OpenFailed, Reading, Parsed, ParsingError, FatalError, Finished
     };
-    Q_ENUM(Status);
+    Q_ENUM(Status)
 
 public slots:
     void load(const QString& path);
