@@ -11,5 +11,5 @@ qt_add_qml_module(PX4-LogReader
 )
 
 target_link_libraries(PX4-LogReader PRIVATE Qt6::Quick logcore)
-
+target_include_directories(PX4-LogReader PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 set_target_properties(PX4-LogReader PROPERTIES WIN32_EXECUTABLE TRUE)

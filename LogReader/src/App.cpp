@@ -1,4 +1,5 @@
 #include "App.hpp"
+#include <QDebug>
 
 App::App(QObject* parent) :
     QObject(parent)
@@ -35,7 +36,7 @@ void App::onProgress(LogLoader::Status status) {
             break;
         case LogLoader::Status::OpenFailed:
             m_progress = 0;
-            console.log("File not loaded");
+            qWarning() << "File not loaded";
             break;
         case LogLoader::Status::Reading:
             m_progress = 50;
@@ -44,18 +45,18 @@ void App::onProgress(LogLoader::Status status) {
             m_progress = 75;
             break;
         case LogLoader::Status::ParsingError:
-            console.log("Parsing error");
+            qWarning() << "Parsing error";
             break;
         case LogLoader::Status::Finished:
             m_progress = 100;
             break;
         case LogLoader::Status::FatalError:
             m_progress = 0;
-            console.log("Fatal error");
+            qWarning() << "Fatal error";
             break;
         default:
             m_progress = static_cast<uint8_t>(status);
-            console.log("Dropped to default with status: ", m_progress);
+            qWarning() << "Dropped to default with status:" << m_progress;
             break;
     }
 
@@ -64,6 +65,6 @@ void App::onProgress(LogLoader::Status status) {
 
 void App::onLoaded(std::shared_ptr<ulog_cpp::DataContainer> dCont) {
     dataCache.setDataContainer(dCont);
-    topicModel->setDataContainer(dCont);
+    m_topicModel.setDataContainer(dCont);
 }
 
