@@ -15,5 +15,7 @@ bool DataCache::add(const FieldKey& key, std::vector<std::uint64_t> time, std::v
 }
 
 void DataCache::setDataContainer(std::shared_ptr<ulog_cpp::DataContainer> dCont) {
+    logFields.clear();
+
     dataContainer = std::move(dCont);
 }
