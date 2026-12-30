@@ -7,6 +7,8 @@ qt_add_library(logcore STATIC
     LogLoader.hpp
     TopicTreeModel.cpp
     TopicTreeModel.hpp
+    PlotListModel.hpp
+    PlotListModel.cpp
 )
 target_link_libraries(logcore PUBLIC Qt6::Core)
 target_link_libraries(logcore PUBLIC ulog_cpp::ulog_cpp)
