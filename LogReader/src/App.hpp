@@ -32,6 +32,8 @@ private slots:
 signals:
     void progressChanged(const uint8_t newProgress);
     void startLoad(const QString& path);
+    void logLoaded();
+    void logFailed();
 
 private:
     //std::shared_ptr<ulog_cpp::DataContainer> dataContainer;

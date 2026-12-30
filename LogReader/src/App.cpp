@@ -49,10 +49,12 @@ void App::onProgress(LogLoader::Status status) {
             break;
         case LogLoader::Status::Finished:
             m_progress = 100;
+            emit logLoaded();
             break;
         case LogLoader::Status::FatalError:
             m_progress = 0;
             qWarning() << "Fatal error";
+            emit logFailed();
             break;
         default:
             m_progress = static_cast<uint8_t>(status);
