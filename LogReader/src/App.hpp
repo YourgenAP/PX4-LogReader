@@ -9,6 +9,7 @@
 #include "LogLoader.hpp"
 #include "DataCache.hpp"
 #include "TopicTreeModel.hpp"
+#include "PlotListModel.hpp"
 #include "ulog_cpp/data_container.hpp"
 
 class App : public QObject {
@@ -16,11 +17,13 @@ class App : public QObject {
     QML_ELEMENT
     Q_PROPERTY(uint8_t progress READ progress NOTIFY progressChanged)
     Q_PROPERTY(TopicTreeModel* topicModel READ topicModel CONSTANT)
+    Q_PROPERTY(PlotListModel* plotModel READ plotModel CONSTANT)
 
 public:
     Q_INVOKABLE void openFile(const QUrl& path);
     uint8_t progress() const;
     TopicTreeModel* topicModel();
+    PlotListModel* plotModel();
 
     explicit App(QObject* parent = nullptr);
     ~App() override;
@@ -40,6 +43,7 @@ private:
     DataCache dataCache;
     QThread worker;
     TopicTreeModel m_topicModel;
+    PlotListModel m_plotModel;
     LogLoader logLoader;
     uint8_t m_progress = 0;
 };

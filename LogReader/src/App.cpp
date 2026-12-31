@@ -24,6 +24,10 @@ TopicTreeModel* App::topicModel() {
     return &m_topicModel;
 }
 
+PlotListModel* App::plotModel() {
+    return &m_plotModel;
+}
+
 void App::openFile(const QUrl& path) {
     QString str_path = path.toLocalFile();
     emit startLoad(str_path);
