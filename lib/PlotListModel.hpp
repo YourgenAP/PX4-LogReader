@@ -13,6 +13,8 @@ public:
 
     explicit PlotListModel(QObject* parent = nullptr);
 
+    static constexpr int maxPlots = 5;
+
     int rowCount(const QModelIndex& parent = {}) const override;
     QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
     QHash<int, QByteArray> roleNames() const override;

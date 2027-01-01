@@ -34,6 +34,10 @@ QHash<int, QByteArray> PlotListModel::roleNames() const {
 }
 
 void PlotListModel::addPlot(const FieldKey& fieldKey) {
+    if (fields.size() == maxPlots) return;
+    for (const FieldKey& key : fields) {
+        if (key == fieldKey) return;
+    }
     int pos = fields.size();
     beginInsertRows({}, pos, pos);
     fields.push_back(fieldKey);
