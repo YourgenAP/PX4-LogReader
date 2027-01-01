@@ -33,6 +33,13 @@ void App::openFile(const QUrl& path) {
     emit startLoad(str_path);
 }
 
+void App::selectField(const QModelIndex& index) {
+    const FieldKey* key = m_topicModel.fieldKey(index);
+    if (key != nullptr) {
+        m_plotModel.addPlot(*key);
+    }
+}
+
 void App::onProgress(LogLoader::Status status) {
     switch (status) {
         case LogLoader::Status::Opened:

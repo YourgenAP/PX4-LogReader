@@ -21,6 +21,7 @@ class App : public QObject {
 
 public:
     Q_INVOKABLE void openFile(const QUrl& path);
+    Q_INVOKABLE void selectField(const QModelIndex& index);
     uint8_t progress() const;
     TopicTreeModel* topicModel();
     PlotListModel* plotModel();
